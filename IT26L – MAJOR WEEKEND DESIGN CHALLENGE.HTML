@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University of Mindanao</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .top-header {
+      background: #f5f7fa;
+      padding: 6px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+    }
+
+    .top-header ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .top-header a {
+      text-decoration: none;
+      color: #555;
+      transition: 0.3s;
+    }
+
+    .top-header a:hover {
+      color: #b30000;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      color: #555;
+    }
+
+    .social-icons i:hover {
+      color: #b30000;
+    }
+
+    .second-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 40px;
+      background: #fff;
+      border-top: 1px solid #ddd;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .logo img {
+      width: 333px;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 13px;
+      color: #444;
+      font-weight: normal;
+    }
+
+    .info {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .info div {
+      text-align: center;
+    }
+
+    .info small {
+      color: gray;
+      font-size: 13px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .info strong {
+      font-size: 17px;
+      color: black;
+    }
+
+    .enroll-btn {
+      background: orange;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .enroll-btn:hover {
+      background: darkorange;
+    }
+
+    .third-header {
+      display: flex;
+      justify-content: center;
+      padding: 8px 40px;
+      background: #b30000;
+      border-bottom: 2px solid #ddd;
+    }
+
+    .main-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 100px;
+    }
+
+    .main-nav a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .main-nav a:hover {
+      color: orange;
+    }
+
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      overflow: hidden;
+    }
+
+    .slides {
+      width: 100%;
+      height: 100%;
+    }
+
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.5);
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ffd700;
+      text-align: center;
+      max-width: 800px;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-text .congratulations {
+      font-style: italic;
+      font-size: 28px;
+      color: white;
+      margin-bottom: 5px;
+    }
+
+    .hero-text h1 {
+      font-size: 36px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    .hero-text h2 {
+      font-size: 90px;
+      font-weight: 900;
+      margin-bottom: 15px;
+      color: #ffd700;
+    }
+
+    .hero-text h2 sup {
+      font-size: 36px;
+      vertical-align: super;
+      font-weight: 700;
+    }
+
+    .hero-text .subtitle {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 30px;
+      line-height: 1.3;
+    }
+
+    .rankings {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .rank-card {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 15px 20px;
+      border-radius: 50px;
+      min-width: 180px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      color: #b30000;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .rank-card .rank-number {
+      font-size: 28px;
+      font-weight: 900;
+      color: #b30000;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .about-um {
+      padding: 80px 0;
+      background: #f4f4f4;
+    }
+
+    .about-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 60px;
+      align-items: stretch;
+    }
+
+    .about-text h2,
+    .core-competencies h2 {
+      font-size: 30px;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .text-link {
+      color: #b30000;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    .pqa-section {
+      display: flex;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .pqa-section img {
+      width: 150px;
+    }
+
+    .pqa-section h3 {
+      margin-bottom: 10px;
+    }
+
+    .core-competencies .subtext {
+      margin-bottom: 20px;
+      color: #777;
+    }
+
+    details {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 15px 20px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      transition: 0.3s ease;
+    }
+
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+      list-style: none;
+      transition: .3s;
+    }
+
+    summary:hover {
+      color: #b30000;
+    }
+
+    h4 {
+      color: #b30000;
+      margin-top: 10px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details[open] {
+      border-left: 4px solid #b30000;
+      color: #b30000;
+    }
+
+    details p {
+      margin-top: 10px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .accreditations {
+      background-color: #222;
+      padding: 60px 0;
+      color: white;
+    }
+
+    .accred-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .accred-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: #b30000c9;
+      border-radius: 10px;
+    }
+
+    .accred-item img {
+      width: 80px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .accred-item .number {
+      font-size: 48px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .accred-item .label {
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .departments-section {
+      padding: 80px 0;
+      background: #fff;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 20px;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.4;
+    }
+
+    .section-title {
+      font-size: 40px;
+      color: #b30000;
+      margin-bottom: 60px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .departments-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .dept-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      max-width: 400px;
+    }
+
+    .dept-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .dept-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .dept-item div {
+      font-size: 14px;
+    }
+
+    .dept-item strong {
+      font-size: 16px;
+      color: #333;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 1024px) {
+      .accred-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .main-nav ul {
+        gap: 50px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-header {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .main-nav ul {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .second-header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+
+      .info {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .rankings {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .rank-card {
+        min-width: auto;
+      }
+
+      .hero-text h2 {
+        font-size: 60px;
+      }
+
+      .about-grid {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .pqa-section {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+
+      .about-text h2,
+      .core-competencies h2 {
+        font-size: 22px;
+      }
+
+      .accred-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .departments-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .dept-column {
+        width: 100%;
+        max-width: 400px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .accred-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-text h1 {
+        font-size: 24px;
+      }
+      
+      .hero-text h2 {
+        font-size: 40px;
+      }
+      
+      .section-title {
+        font-size: 30px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+  <header class="top-header">
+    <ul>
+      <li><a href="#">Blackboard Learn</a></li>
+      <li><a href="#">Student Portal</a></li>
+      <li><a href="#">Login</a></li>
+    </ul>
+    <div class="social-icons">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-twitter"></i>
+      <i class="fa-brands fa-tiktok"></i>
+      <i class="fa-brands fa-youtube"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-pinterest"></i>
+    </div>
+  </header>
+
+  <header class="second-header">
+    <div class="logo">
+      <img src="umlogo.png" alt="UM Logo" />
+    </div>
+
+    <div class="info">
+      <div>
+        <small>Call Us</small>
+        <strong>+63 (082) 227 5456</strong>
+      </div>
+
+      <div>
+        <small>Message Us</small>
+        <strong>Submit Inquiries</strong>
+      </div>
+
+      <div>
+        <small>Global Certificate</small>
+        <strong>ISO 9001:2015</strong>
+      </div>
+
+      <button class="enroll-btn">ENROLLMENT PROCEDURE</button>
+    </div>
+  </header>
+
+  <header class="third-header">
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Governance</a></li>
+        <li><a href="#">Academics</a></li>
+        <li><a href="#">Campuses</a></li>
+        <li><a href="#">Colleges</a></li>
+        <li><a href="#">Admission</a></li>
+        <li><a href="#">News & Info</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Others</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="slider">
+    <div class="slides">
+      <img src="MfL6WWSk.jpg" alt="University of Mindanao Campus" />
+    </div>
+
+    <div class="hero-text">
+      <p class="congratulations">Congratulations</p>
+      <h1>THE UNIVERSITY OF MINDANAO</h1>
+      <h2>46<sup>TH</sup></h2>
+      <p class="subtitle">
+        OUT OF 356 HEIs NATIONWIDE<br />
+        In the January 2026 Webometrics Ranking of World Universities (WRWU)
+      </p>
+
+      <div class="rankings">
+        <div class="rank-card">
+          <span class="rank-number">2<sup>ND</sup></span>
+          <p>PRIVATE UNIVERSITY IN MINDANAO</p>
+        </div>
+
+        <div class="rank-card">
+          <span class="rank-number">2<sup>ND</sup></span>
+          <p>PRIVATE UNIVERSITY IN DAVAO CITY</p>
+        </div>
+
+        <div class="rank-card">
+          <span class="rank-number">RANK 3262</span>
+          <p>OUT OF 5500 GLOBAL UNIVERSITIES</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-um">
+    <div class="container about-grid">
+      <article class="about-text">
+        <h2>QUALITY, AFFORDABLE, AND OPEN EDUCATION</h2>
+
+        <p>
+          The University of Mindanao (UM), the largest private, non-sectarian
+          university in Mindanao, is dedicated to providing quality, affordable, 
+          and open education. UM welcomes all learners without entrance examinations or
+          barriers to admission, staying true to its mission of democratizing access to
+          education. It provides a dynamic learning environment and upholds the highest
+          standards in instruction, research, extension, and production.
+        </p>
+
+        <a href="#" class="text-link">Learn More about UM</a>
+
+        <div class="pqa-section">
+          <img src="wt-pqa.png" alt="PQA Award">
+          <div>
+            <h3>PQA LEVEL IV</h3>
+            <p>
+              The University of Mindanao (UM) is the first academic institution
+              in the Philippines to be awarded the Philippine Quality Award (PQA) 
+              Level IV for Performance Excellence. This prestigious award recognizes 
+              UM's outstanding organizational performance and commitment to quality.
+            </p>
+
+            <p>The PQA Level IV award signifies that UM has fully met the
+              standards set in the PQA requirements, demonstrating a culture
+              of performance excellence.</p>
+            <a href="#" class="text-link">
+              Explore More of UM's Awards and Accreditations
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="core-competencies">
+        <h2>CORE COMPETENCIES</h2>
+        <p class="subtext">Quality, affordable, and open education</p>
+
+        <details>
+          <summary>VISION</summary>
+          <p>
+            The University of Mindanao envisions to be a leading globally 
+            engaged university creating sustainable impact in society.
+          </p>
+        </details>
+
+        <details>
+          <summary>MISSION</summary>
+          <p>
+            The University of Mindanao seeks to provide a dynamic learning environment through the 
+            highest standard of instruction, extension, research and production in a 
+            private non-sectarian institution committed to democratizing access to education.
+          </p>
+        </details>
+
+        <details>
+          <summary>CORE VALUES</summary>
+          <h4>Excellence</h4>
+          <p>We are committed to world-class customer service and quality as we excel for the mutual success of 
+            our stakeholders. We ensure that our products and services are on par with the global 
+            standards to ensure its responsiveness and impact on our stakeholders and the community
+            and country in general.</p>
+          <h4>Honesty and Integrity</h4>
+          <p>Our organization establishes utmost trust and ensures transparency in dealing with our 
+            stakeholders. We practice accountability in all our undertakings especially those that 
+            involve our stakeholders. Professionalism is at the core of our thrusts as an academic 
+            institution.</p>
+          <h4>Innovation</h4>
+          <p>We always think outside the box to be of prime service to our stakeholders. We do this by continuously 
+            improving existing programs and introducing new initiatives as value added benefits to our clients.</p>
+          <h4>Teamwork</h4>
+          <p>We believe in the concept that the whole is greater than the sum of 
+            its parts. We value the collective effort of every stakeholder 
+            through synergy, cooperation, collaboration, and 'esprit de corps' as it is integral 
+            to the success of the institution.</p>
+        </details>
+
+        <details>
+          <summary>EDUCATIONAL ORGANIZATION QUALITY POLICY AND OBJECTIVES</summary>
+          <p>
+            Educational Organization Quality Policy and Quality Objectives
+          </p>
+        </details>
+
+        <details>
+          <summary>PHILOSOPHY OF EDUCATION</summary>
+          <p>
+            Transformative education through polishing diamonds in the rough.
+          </p>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="accreditations">
+    <div class="container">
+      <div class="accred-grid">
+        <div class="accred-item">
+          <img src="aunqa.png" alt="AUN-QA Logo">
+          <span class="number">8</span>
+          <span class="label">AUN-QA CERTIFIED PROGRAMS</span>
+        </div>
+
+        <div class="accred-item">
+          <img src="ched.png" alt="CHED Logo">
+          <span class="number">5</span>
+          <span class="label">CHED CENTER OF DEVELOPMENT</span>
+        </div>
+
+        <div class="accred-item">
+          <img src="ched.png" alt="CHED Logo">
+          <span class="number">3</span>
+          <span class="label">CHED CENTER OF EXCELLENCE</span>
+        </div>
+
+        <div class="accred-item">
+          <img src="pacucoa.png" alt="PACUCOA Logo">
+          <span class="number">54</span>
+          <span class="label">PACUCOA ACCREDITED PROGRAMS</span>
+        </div>
+
+        <div class="accred-item">
+          <img src="ptc.png" alt="PTC Logo">
+          <span class="number">6</span>
+          <span class="label">PTC ACCREDITED PROGRAMS</span>
+        </div>
+
+        <div class="accred-item">
+          <img src="picab.png" alt="PICAB Logo">
+          <span class="number">2</span>
+          <span class="label">PICAB ACCREDITED PROGRAMS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="departments-section">
+    <div class="container">
+      <p class="section-subtitle">As an academic institution, the University of Mindanao consistently
+         demonstrates fidelity to academic excellence as manifested in its teaching-learning delivery system
+          to all its academic programs in all levels.</p>
+      <h2 class="section-title">Academic Departments</h2>
+      
+      <div class="departments-wrapper">
+        <div class="dept-column">
+          <div class="dept-item">
+            <img src="ps.png" alt="PS Logo">
+            <div><strong>PS</strong><br>Professional Schools</div>
+          </div>
+          <div class="dept-item">
+            <img src="cle.png" alt="CLE Logo">
+            <div><strong>CLE</strong><br>College of Legal Education</div>
+          </div>
+          <div class="dept-item">
+            <img src="cae.png" alt="CAE Logo">
+            <div><strong>CAE</strong><br>College of Accounting Education</div>
+          </div>
+          <div class="dept-item">
+            <img src="cafae.png" alt="CAFAE Logo">
+            <div><strong>CAFAE</strong><br>College of Architecture and Fine Arts Education</div>
+          </div>
+          <div class="dept-item">
+            <img src="case.png" alt="CASE Logo">
+            <div><strong>CASE</strong><br>College of Arts and Sciences Education</div>
+          </div>
+          <div class="dept-item">
+            <img src="cbae.png" alt="CBAE Logo">
+            <div><strong>CBAE</strong><br>College of Business Administration Education</div>
+          </div>
+          <div class="dept-item">
+            <img src="cce.png" alt="CCE Logo">
+            <div><strong>CCE</strong><br>College of Computing Education</div>
+          </div>
+        </div>
+        
+        <div class="dept-column">
+          <div class="dept-item">
+            <img src="ccje.png" alt="CCJE Logo">
+            <div><strong>CCJE</strong><br>College of Criminal Justice Education</div>
+          </div>
+          <div class="dept-item">
+            <img src="cee.png" alt="CEE Logo">
+            <div><strong>CEE</strong><br>College of Engineering Education</div>
+          </div>
+          <div class="dept-item">
+            <img src="che.png" alt="CHE Logo">
+            <div><strong>CHE</strong><br>College of Hospitality Education</div>
+          </div>
+          <div class="dept-item">
+            <img src="chse.png" alt="CHSE Logo">
+            <div><strong>CHSE</strong><br>College of Health Sciences Education</div>
+          </div>
+          <div class="dept-item">
+            <img src="cte.png" alt="CTE Logo">
+            <div><strong>CTE</strong><br>College of Teacher Education</div>
+          </div>
+          <div class="dept-item">
+            <img src="ts.png" alt="TS Logo">
+            <div><strong>TS</strong><br>Technical School</div>
+          </div>
+          <div class="dept-item">
+            <img src="bed.png" alt="BED Logo">
+            <div><strong>BED</strong><br>Basic Education</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
